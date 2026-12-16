@@ -58,7 +58,7 @@ function getTitleFromVideoCard(bvid: string): string {
 function cleanBilibiliTitle(raw: string): string {
   let title = raw.trim();
 
-  // 去掉 B 站通用后缀（覆盖视频页、稍后再看页各种写法）
+  // 去掉 B 站通用后缀（覆盖视频页、稍后再看页）
   title = title
     .replace(/[-_\s]*哔哩哔哩[_\s]*bilibili\s*$/i, '')
     .replace(/[-_\s]*哔哩哔哩视频\s*$/i, '')

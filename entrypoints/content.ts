@@ -21,6 +21,7 @@ export default defineContentScript({
     document.addEventListener(
       'contextmenu',
       (e) => {
+        // 兼容 SVG 图标，不只认 HTMLElement
         if (!(e.target instanceof Element)) return;
 
         const targetEl =

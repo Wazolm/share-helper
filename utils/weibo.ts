@@ -8,6 +8,7 @@ export const WEIBO_CARD_SELECTOR =
  * 右键发生时，给最近的微博正文元素打锚点
  */
 export function markWeiboAnchor(targetEl: HTMLElement): void {
+  // 尝试向上找正文
   let textEl = targetEl.closest<HTMLElement>(WEIBO_TEXT_SELECTOR);
 
   if (!textEl) {

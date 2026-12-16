@@ -1,5 +1,5 @@
 export default defineBackground(() => {
-  // ① 创建 B 站菜单（保持原样）
+  //  B 站菜单
   browser.contextMenus.create(
     {
       id: 'bilibili-share',
@@ -15,7 +15,7 @@ export default defineBackground(() => {
     }
   );
 
-  // ② 创建知乎菜单：contexts 用 'selection'，表示选中文本后右键才出现
+  // 知乎菜单：contexts 用 'selection'，表示选中文本后右键才出现
   browser.contextMenus.create(
     {
       id: 'zhihu-share',
@@ -33,7 +33,7 @@ export default defineBackground(() => {
     }
   );
 
-    // ③ 创建微博菜单
+    // 微博菜单
   browser.contextMenus.create(
     {
       id: 'weibo-share',
@@ -50,11 +50,11 @@ export default defineBackground(() => {
     }
   );
 
-  // ③ 统一监听菜单点击
+  // 统一监听菜单点击
   browser.contextMenus.onClicked.addListener(async (info, tab) => {
     if (!tab?.id || !tab.url) return;
 
-    // —— B 站逻辑 ——
+    // B 站逻辑
     if (info.menuItemId === 'bilibili-share') {
       let bvId: string | null = null;
       const videoMatch = tab.url.match(/\/video\/(BV\w+)/);
@@ -78,14 +78,14 @@ export default defineBackground(() => {
       return;
     }
 
-    // —— 知乎逻辑 ——
+    // 知乎逻辑
     if (info.menuItemId === 'zhihu-share') {
       // 把鼠标坐标和选中的文本传给 Content Script，
       // 由它负责在页面上下文中定位具体的回答容器并提取信息
       try {
         await browser.tabs.sendMessage(tab.id, {
           type: 'COPY_ZHIHU_SHARE',
-          // frameId 用于确保消息发送到正确的 frame（知乎通常无 iframe，但保留以防万一）
+          // frameId 用于确保消息发送到正确的 frame
           frameId: info.frameId,
         });
       } catch (e) {
@@ -93,7 +93,7 @@ export default defineBackground(() => {
       }
     }
 
-        // —— 微博逻辑 ——
+        // 微博逻辑
     if (info.menuItemId === 'weibo-share') {
       try {
         await browser.tabs.sendMessage(tab.id, {

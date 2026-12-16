@@ -1,5 +1,5 @@
 /**
- * 兼容 Chrome 109 的剪贴板写入（保持不变）
+ * 兼容 Chrome 109 的剪贴板写入
  */
 export async function copyText(text: string): Promise<boolean> {
   try {

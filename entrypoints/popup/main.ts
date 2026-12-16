@@ -1,4 +1,4 @@
-// 修复标红：显式告诉 TS 数据的格式
+// 显式说明 TS 数据的格式
 document.addEventListener('DOMContentLoaded', async () => {
   const data = await browser.storage.sync.get<{ weiboLimit: number }>({ weiboLimit: 35 });
   (document.getElementById('weiboLimit') as HTMLInputElement).value = data.weiboLimit.toString();
